@@ -5,7 +5,7 @@ import tempfile
 from datetime import date, datetime, timezone
 from pathlib import Path
 
-from flask import Flask, jsonify, request, url_for
+from flask import Flask, jsonify, request, send_from_directory, url_for
 from werkzeug.exceptions import BadRequest, UnsupportedMediaType
 
 
@@ -142,6 +142,12 @@ def find_course(courses, course_id):
 def file_error_response(error):
     """Return a consistent server error when JSON storage is unavailable."""
     return jsonify({"error": str(error)}), 500
+
+
+@app.get("/")
+def dashboard():
+    """Serve the dashboard from the same origin as the API."""
+    return send_from_directory(app.root_path, "index.html")
 
 
 @app.route("/api/courses", methods=["GET"], strict_slashes=False)

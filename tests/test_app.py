@@ -25,6 +25,17 @@ class CourseApiTests(unittest.TestCase):
             "status": "Not Started",
         }
 
+    def test_dashboard_is_served_from_the_api_origin(self):
+        response = self.client.get("/")
+
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("text/html", response.content_type)
+        self.assertIn(
+            b"<title>CodeCraftHub: Your Learning Management Platform</title>",
+            response.data,
+        )
+        response.close()
+
     def test_create_course_persists_and_can_be_retrieved(self):
         response = self.client.post("/api/courses", json=self.course_payload())
 

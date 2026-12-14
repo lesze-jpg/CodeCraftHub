@@ -14,6 +14,7 @@ account, or authentication setup is required.
 - Validate required fields, calendar dates, and course status values.
 - Save course data in JSON so it is easy to inspect and edit while learning.
 - Return useful HTTP status codes and JSON error messages.
+- Use a responsive browser dashboard to manage courses through the API.
 
 Each course has this shape:
 
@@ -80,8 +81,10 @@ From the project directory, with the virtual environment activated, run:
 python app.py
 ```
 
-The local API is available at `http://127.0.0.1:5000`. Keep this terminal
-running while you send API requests. Press `Ctrl+C` to stop the server.
+The dashboard and API are available at `http://127.0.0.1:5000`. Open that
+address in your browser to use the course management interface. Keep this
+terminal running while you use the dashboard or send API requests. Press
+`Ctrl+C` to stop the server.
 
 The app creates `courses.json` with an empty list (`[]`) the first time a
 request needs the file, if it does not already exist. The server runs in Flask
@@ -300,6 +303,7 @@ Back up any course data before manually editing the file.
 CodeCraftHub/
 ├── app.py              # Flask application, endpoints, validation, JSON storage
 ├── courses.json        # Course data; created automatically if missing
+├── index.html          # Standalone responsive dashboard served by Flask
 ├── requirements.txt    # Python packages required by the project
 ├── README.md           # This guide
 └── tests/
@@ -308,6 +312,8 @@ CodeCraftHub/
 ```
 
 `app.py` defines the HTTP routes and helper functions that read and write
-`courses.json`. The JSON file is a simple learning-friendly storage option, not
-a database; this project is intended for local practice rather than
-high-volume or simultaneous multi-user access.
+`courses.json`. The `index.html` page is served by Flask at `/`, on the same
+origin as the API, so the browser can call the API without extra CORS setup.
+The JSON file is a simple learning-friendly storage option, not a database;
+this project is intended for local practice rather than high-volume or
+simultaneous multi-user access.
